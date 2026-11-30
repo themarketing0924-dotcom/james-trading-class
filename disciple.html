@@ -142,6 +142,51 @@ nav a.on:not(.pill){color:#fff;font-weight:600}
 @media(max-width:734px){h2,section h2{font-size:40px;line-height:48px}.title h1{font-size:40px;line-height:48px}.title p,.copy,.slide h3,.zoom .after{font-size:21px;line-height:27px}.eyebrow{font-size:21px;line-height:27px}.words{font-size:28px;line-height:39px}.count{font-size:40px;line-height:48px}.stats b{font-size:48px;line-height:57px}
 .tell .cols{grid-template-columns:1fr;gap:14px}.tell h2{margin-bottom:12px;font-size:32px;line-height:39px}.item{padding:6px 0 6px 14px}.item h3{font-size:19px;line-height:25px}.item p{font-size:14px}.board{order:-1;padding:10px}.dots{gap:10px;padding:18px 14px}.ctrl .dots button.on{width:34px}}
 @media(prefers-reduced-motion:reduce){.title>*{animation:none}.zoom,.tell{height:auto}.tell .stage{padding:90px 0}.item{opacity:1}.layer{opacity:1}.js .slide:not(.on){opacity:1;transform:none}.js .sig.off{opacity:1;transform:none}.js h2.rv{transform:none}}
+
+/* 입체 차트 */
+.space{position:relative;padding:64px 0 32px;text-align:center;background:radial-gradient(80% 60% at 50% 70%,#17123d 0,#000 75%)}
+.space canvas{display:block;width:100%;height:min(56vh,620px)}
+#apply{position:relative;isolation:isolate}
+#apply>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.3}
+/* 신호 설명: 왼쪽 노트북, 오른쪽 설명 */
+.tell{background:#000}
+.tell .cols{width:100%;max-width:1440px;padding:0 max(24px,4vw) 0 0;grid-template-columns:1.35fr 1fr;gap:5vw}
+.mockwrap{margin-left:0}
+.frame{background:#050506;border:12px solid #17171a;border-bottom-width:22px;border-radius:24px 24px 4px 4px;box-shadow:0 0 0 1px #48484c;aspect-ratio:16/10;overflow:hidden}
+.frame svg{width:100%;height:100%;display:block}
+.base{height:22px;margin:0 -4%;background:linear-gradient(#5b5b61,#2a2a2e 45%,#101012);border-radius:3px 3px 22px 22px}
+.tiles{display:flex;gap:14px;margin-bottom:30px}
+.tile{width:92px;height:92px;border:0;border-radius:18px;background:#2c2c2e;color:#f5f5f7;font:700 20px/1.25 inherit;font-family:inherit;cursor:pointer;transition:background .4s,transform .3s}
+.tile.on{background:linear-gradient(160deg,var(--c1),var(--c2));transform:scale(1.04)}
+.tile small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.says{display:grid}
+.say{grid-area:1/1;opacity:0;transform:translateY(20px);transition:opacity .45s,transform .45s}
+.say.on{opacity:1;transform:none}
+.say p{font-size:32px;line-height:46px;font-weight:600;letter-spacing:.1px}
+.say strong{display:block;margin-top:24px;font-size:28px;line-height:38px;color:#7d9cb4}
+.plus{display:inline-flex;align-items:center;gap:18px;margin-top:34px;border:0;border-radius:980px;background:#222224;color:#f5f5f7;padding:10px 10px 10px 28px;font:600 17px inherit;font-family:inherit;cursor:pointer}
+.plus i{width:42px;height:42px;border-radius:50%;background:#0071e3;font:400 28px/40px sans-serif;text-align:center}
+dialog{margin:auto;width:min(720px,92vw);max-height:86vh;border:0;border-radius:28px;background:#1c1c1e;color:#f5f5f7;padding:36px 28px}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(10px)}
+dialog h3{font-size:28px;line-height:35px;margin-bottom:20px}
+dialog dt{font-size:19px;font-weight:700;margin-top:18px}
+dialog dd{color:#a1a1a6}
+dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;border-radius:50%;background:#3a3a3c;color:#fff;font-size:20px;cursor:pointer}
+/* 비교 화면 */
+.versus{text-align:center}
+.versus .copy{margin:50px auto 70px;max-width:900px}
+.versus .mock{max-width:860px;margin:0 auto;padding:0 4%}
+.compare{position:relative;--cut:50%}
+.compare svg{position:absolute;inset:0}
+.compare .with{clip-path:inset(0 0 0 var(--cut))}
+.compare .cut{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;margin-left:-1px;background:#fff}
+.versus input[type=range]{width:min(420px,80%);margin-top:30px;accent-color:#0071e3}
+@media(max-width:1068px){.say p{font-size:24px;line-height:34px}.say strong{font-size:21px;line-height:29px}.tile{width:76px;height:76px;font-size:17px}}
+@media(max-width:734px){.space{padding:80px 0 20px}.space canvas{height:52vh}
+.tell .cols{grid-template-columns:1fr;gap:16px;padding:0 20px}.mockwrap{margin:0 8px}.frame{border-width:7px;border-bottom-width:12px;border-radius:14px 14px 3px 3px}.base{height:12px}
+.tiles{gap:10px;margin-bottom:16px;justify-content:center}.tile{width:68px;height:68px;font-size:15px;border-radius:14px}.tile small{font-size:11px}
+.say{text-align:center}.say p{font-size:19px;line-height:28px}.say strong{font-size:17px;line-height:24px;margin-top:10px}.plus{margin:16px auto 0;display:flex;width:max-content;font-size:15px;padding:7px 7px 7px 20px}.plus i{width:34px;height:34px;line-height:32px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){.says{display:block}.say{opacity:1;transform:none;margin-bottom:24px}}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -174,6 +219,12 @@ nav a.on:not(.pill){color:#fff;font-weight:600}
   </div>
 </div></div>
 
+<div class="space">
+  <div class="w"><p class="eyebrow rv">입체로 보는 흐름</p><h2 class="rv">차트가 <span class="xdr">살아납니다.</span></h2></div>
+  <canvas data-chart3d role="img" aria-label="매수, 다이아몬드, 매도 신호가 표시된 입체 차트 애니메이션"></canvas>
+  <p class="fine">이해를 돕는 애니메이션이며 실제 시세나 수익 결과가 아닙니다.</p>
+</div>
+
 <section id="overview"><div class="w">
   <p class="copy rv"><b>1초 딸깍.</b> 신호를 확인하고 클릭하면 그다음 주문은 Ai자비스가 처리합니다. <b>나스닥 · 금 · 은 · 오일</b> 해외선물 신호를 보고, <b>매일 다음 할 일</b>을 안내받으며 순서대로 배웁니다.</p>
 </div></section>
@@ -205,24 +256,63 @@ nav a.on:not(.pill){color:#fff;font-weight:600}
 </div></section>
 
 <div class="tell" id="signals"><div class="stage"><div class="cols">
-  <div>
-    <p class="eyebrow">아미트레이더 V9</p>
-    <h2>보이는 순간이<br><span class="xdr">다릅니다.</span></h2>
-    <div class="item on"><h3>시간봉 신호 · 대추세</h3><p>큰 추세가 바뀔 수 있는 자리를 알려 줍니다.</p></div>
-    <div class="item"><h3>알파 신호 · 원웨이</h3><p>한 방향으로 흐르는 움직임을 잡는 신호입니다.</p></div>
-    <div class="item"><h3>델타 신호 · 당일 변곡점</h3><p>그날 방향이 바뀔 수 있는 자리를 알려 줍니다.</p></div>
+  <div class="mockwrap">
+    <div class="frame">
+      <svg viewBox="0 0 640 380" role="img" aria-label="시간봉, 알파, 델타 신호를 설명하는 예시 차트">
+        <path d="M0 90H640M0 190H640M0 290H640" stroke="#1d1d22" fill="none"/><path d="M40 236V299" stroke="#4da3ff" stroke-width="2"/><rect x="31" y="250" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M75 256V319" stroke="#4da3ff" stroke-width="2"/><rect x="66" y="270" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M110 276V339" stroke="#4da3ff" stroke-width="2"/><rect x="101" y="290" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M145 248V314" stroke="#ff5d6c" stroke-width="2"/><rect x="136" y="262" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M180 214V282" stroke="#ff5d6c" stroke-width="2"/><rect x="171" y="228" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M215 226V276" stroke="#4da3ff" stroke-width="2"/><rect x="206" y="240" width="18" height="22" rx="2" fill="#4da3ff"/><path d="M250 176V259" stroke="#ff5d6c" stroke-width="2"/><rect x="241" y="190" width="18" height="55" rx="2" fill="#ff5d6c"/><path d="M285 151V214" stroke="#ff5d6c" stroke-width="2"/><rect x="276" y="165" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M320 126V196" stroke="#ff5d6c" stroke-width="2"/><rect x="311" y="140" width="18" height="42" rx="2" fill="#ff5d6c"/><path d="M355 136V189" stroke="#4da3ff" stroke-width="2"/><rect x="346" y="150" width="18" height="25" rx="2" fill="#4da3ff"/><path d="M390 104V172" stroke="#ff5d6c" stroke-width="2"/><rect x="381" y="118" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M425 78V144" stroke="#ff5d6c" stroke-width="2"/><rect x="416" y="92" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M460 56V119" stroke="#ff5d6c" stroke-width="2"/><rect x="451" y="70" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M495 68V136" stroke="#4da3ff" stroke-width="2"/><rect x="486" y="82" width="18" height="40" rx="2" fill="#4da3ff"/><path d="M530 101V164" stroke="#4da3ff" stroke-width="2"/><rect x="521" y="115" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M565 124V184" stroke="#4da3ff" stroke-width="2"/><rect x="556" y="138" width="18" height="32" rx="2" fill="#4da3ff"/><path d="M600 146V210" stroke="#4da3ff" stroke-width="2"/><rect x="591" y="160" width="18" height="36" rx="2" fill="#4da3ff"/><text x="16" y="28" fill="#ffffff80" font-size="14">설명용 예시 그림 · 실제 시세 아님</text>
+        <g class="layer on"><circle cx="110" cy="308" r="38" fill="none" stroke="#ffb331" stroke-width="4"/><text x="110" y="368" fill="#ffb331" font-size="20" font-weight="700" text-anchor="middle">대추세 변곡점</text></g>
+        <g class="layer"><path d="M150 345 455 130" stroke="#ff4f81" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 15" fill="none"/><path d="M468 120l-30 6 17 22z" fill="#ff4f81"/><text x="355" y="285" fill="#ff4f81" font-size="22" font-weight="700">원웨이 흐름</text></g>
+        <g class="layer"><circle cx="460" cy="72" r="32" fill="none" stroke="#35b9ff" stroke-width="4"/><text x="460" y="28" fill="#35b9ff" font-size="20" font-weight="700" text-anchor="middle">당일 변곡점</text></g>
+      </svg>
+    </div>
+    <div class="base"></div>
   </div>
-  <div class="board">
-    <svg viewBox="0 0 520 340" role="img" aria-label="세 가지 신호를 설명하는 예시 그림">
-      <path d="M0 85H520M0 170H520M0 255H520" stroke="#1d1d20" fill="none"/>
-      <path d="M10 90 50 130 90 175 130 250 170 265 210 220 250 195 290 160 330 120 370 90 400 115 430 75 465 130 510 175" fill="none" stroke="#d2d2d7" stroke-width="3" stroke-linejoin="round"/>
-      <g class="layer on"><circle cx="150" cy="258" r="34" fill="none" stroke="#ffb331" stroke-width="3"/><text x="150" y="320" fill="#ffb331" font-size="20" font-weight="700" text-anchor="middle">추세 전환 자리</text></g>
-      <g class="layer"><path d="M170 285 370 118" stroke="#ff4f81" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/><text x="300" y="250" fill="#ff4f81" font-size="20" font-weight="700">한 방향 흐름</text></g>
-      <g class="layer"><circle cx="430" cy="75" r="26" fill="none" stroke="#35b9ff" stroke-width="3"/><text x="430" y="36" fill="#35b9ff" font-size="20" font-weight="700" text-anchor="middle">당일 변곡점</text></g>
-    </svg>
-    <p class="fine">설명용 그림이며 실제 시세가 아닙니다. 모든 신호는 틀릴 수 있습니다.</p>
+  <div>
+    <div class="tiles">
+      <button type="button" class="tile on" style="--c1:#f59500;--c2:#ffd45c">시간봉<small>대추세</small></button>
+      <button type="button" class="tile" style="--c1:#d62f6a;--c2:#ff7ab0">알파<small>원웨이</small></button>
+      <button type="button" class="tile" style="--c1:#1b64da;--c2:#5fd0ff">델타<small>변곡점</small></button>
+    </div>
+    <div class="says">
+      <div class="say on"><p>큰 흐름이 바뀔 수 있는 자리를 먼저 보여 주는 시간봉 신호.</p><strong>숲을 먼저 보고<br>방향을 정합니다</strong></div>
+      <div class="say"><p>한 방향으로 힘 있게 흐르는 구간을 잡는 알파 신호.</p><strong>흐름을 따라가는<br>원웨이 매매</strong></div>
+      <div class="say"><p>그날의 방향이 바뀔 수 있는 자리를 알려 주는 델타 신호.</p><strong>꺾이는 자리를<br>눈으로 확인</strong></div>
+    </div>
+    <button type="button" class="plus" id="more">신호 의미 살펴보기 <i aria-hidden="true">+</i></button>
   </div>
 </div></div></div>
+
+<dialog id="guide" aria-label="신호의 의미">
+  <button type="button" class="x" aria-label="닫기">✕</button>
+  <h3>신호의 의미.</h3>
+  <dl>
+    <dt style="color:#ffb331">시간봉 신호 · 대추세 변곡점</dt><dd>큰 추세가 바뀔 수 있는 자리입니다. 오늘 어느 방향을 우선할지 정할 때 봅니다.</dd>
+    <dt style="color:#ff7ab0">알파 신호 · 원웨이</dt><dd>가격이 한 방향으로 이어서 움직이는 구간을 잡는 신호입니다.</dd>
+    <dt style="color:#5fd0ff">델타 신호 · 당일 변곡점</dt><dd>그날 방향이 바뀔 수 있는 자리를 알려 주는 신호입니다.</dd>
+    <dt style="color:#ff5d6c">매수 · <span style="color:#4da3ff">매도</span></dt><dd>매수는 오르는 쪽, 매도는 내리는 쪽에 진입하는 표시입니다.</dd>
+    <dt style="color:#6fe3ff">다이아몬드</dt><dd>큰 수익을 노려 보는 자리 표시입니다. 큰 수익이 난다는 약속은 아닙니다.</dd>
+  </dl>
+  <p class="fine" style="margin-top:22px">모든 신호는 틀릴 수 있으며, 손실이 날 수 있습니다.</p>
+</dialog>
+
+<section class="versus"><div class="w">
+  <h2 class="rv">당신만의 신호판.</h2>
+  <p class="copy rv">캔들만 보면 어디서 들어가야 할지 막막합니다. 신호가 함께 있으면 <b>살펴볼 자리를 눈으로 바로 확인</b>할 수 있습니다. 막대를 움직여 비교해 보세요. 판단과 책임은 언제나 본인에게 있습니다.</p>
+  <div class="mock">
+    <div class="frame compare" id="compare">
+      <svg viewBox="0 0 640 380" role="img" aria-label="신호가 없는 차트"><path d="M0 90H640M0 190H640M0 290H640" stroke="#1d1d22" fill="none"/><path d="M40 236V299" stroke="#4da3ff" stroke-width="2"/><rect x="31" y="250" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M75 256V319" stroke="#4da3ff" stroke-width="2"/><rect x="66" y="270" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M110 276V339" stroke="#4da3ff" stroke-width="2"/><rect x="101" y="290" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M145 248V314" stroke="#ff5d6c" stroke-width="2"/><rect x="136" y="262" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M180 214V282" stroke="#ff5d6c" stroke-width="2"/><rect x="171" y="228" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M215 226V276" stroke="#4da3ff" stroke-width="2"/><rect x="206" y="240" width="18" height="22" rx="2" fill="#4da3ff"/><path d="M250 176V259" stroke="#ff5d6c" stroke-width="2"/><rect x="241" y="190" width="18" height="55" rx="2" fill="#ff5d6c"/><path d="M285 151V214" stroke="#ff5d6c" stroke-width="2"/><rect x="276" y="165" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M320 126V196" stroke="#ff5d6c" stroke-width="2"/><rect x="311" y="140" width="18" height="42" rx="2" fill="#ff5d6c"/><path d="M355 136V189" stroke="#4da3ff" stroke-width="2"/><rect x="346" y="150" width="18" height="25" rx="2" fill="#4da3ff"/><path d="M390 104V172" stroke="#ff5d6c" stroke-width="2"/><rect x="381" y="118" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M425 78V144" stroke="#ff5d6c" stroke-width="2"/><rect x="416" y="92" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M460 56V119" stroke="#ff5d6c" stroke-width="2"/><rect x="451" y="70" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M495 68V136" stroke="#4da3ff" stroke-width="2"/><rect x="486" y="82" width="18" height="40" rx="2" fill="#4da3ff"/><path d="M530 101V164" stroke="#4da3ff" stroke-width="2"/><rect x="521" y="115" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M565 124V184" stroke="#4da3ff" stroke-width="2"/><rect x="556" y="138" width="18" height="32" rx="2" fill="#4da3ff"/><path d="M600 146V210" stroke="#4da3ff" stroke-width="2"/><rect x="591" y="160" width="18" height="36" rx="2" fill="#4da3ff"/><text x="16" y="28" fill="#ffffff80" font-size="14">설명용 예시 그림 · 실제 시세 아님</text></svg>
+      <svg class="with" viewBox="0 0 640 380" role="img" aria-label="신호가 표시된 차트">
+        <rect width="640" height="380" fill="#0b0b24"/><path d="M0 90H640M0 190H640M0 290H640" stroke="#1d1d22" fill="none"/><path d="M40 236V299" stroke="#4da3ff" stroke-width="2"/><rect x="31" y="250" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M75 256V319" stroke="#4da3ff" stroke-width="2"/><rect x="66" y="270" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M110 276V339" stroke="#4da3ff" stroke-width="2"/><rect x="101" y="290" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M145 248V314" stroke="#ff5d6c" stroke-width="2"/><rect x="136" y="262" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M180 214V282" stroke="#ff5d6c" stroke-width="2"/><rect x="171" y="228" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M215 226V276" stroke="#4da3ff" stroke-width="2"/><rect x="206" y="240" width="18" height="22" rx="2" fill="#4da3ff"/><path d="M250 176V259" stroke="#ff5d6c" stroke-width="2"/><rect x="241" y="190" width="18" height="55" rx="2" fill="#ff5d6c"/><path d="M285 151V214" stroke="#ff5d6c" stroke-width="2"/><rect x="276" y="165" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M320 126V196" stroke="#ff5d6c" stroke-width="2"/><rect x="311" y="140" width="18" height="42" rx="2" fill="#ff5d6c"/><path d="M355 136V189" stroke="#4da3ff" stroke-width="2"/><rect x="346" y="150" width="18" height="25" rx="2" fill="#4da3ff"/><path d="M390 104V172" stroke="#ff5d6c" stroke-width="2"/><rect x="381" y="118" width="18" height="40" rx="2" fill="#ff5d6c"/><path d="M425 78V144" stroke="#ff5d6c" stroke-width="2"/><rect x="416" y="92" width="18" height="38" rx="2" fill="#ff5d6c"/><path d="M460 56V119" stroke="#ff5d6c" stroke-width="2"/><rect x="451" y="70" width="18" height="35" rx="2" fill="#ff5d6c"/><path d="M495 68V136" stroke="#4da3ff" stroke-width="2"/><rect x="486" y="82" width="18" height="40" rx="2" fill="#4da3ff"/><path d="M530 101V164" stroke="#4da3ff" stroke-width="2"/><rect x="521" y="115" width="18" height="35" rx="2" fill="#4da3ff"/><path d="M565 124V184" stroke="#4da3ff" stroke-width="2"/><rect x="556" y="138" width="18" height="32" rx="2" fill="#4da3ff"/><path d="M600 146V210" stroke="#4da3ff" stroke-width="2"/><rect x="591" y="160" width="18" height="36" rx="2" fill="#4da3ff"/><text x="16" y="28" fill="#ffffff80" font-size="14">설명용 예시 그림 · 실제 시세 아님</text>
+        <path d="M40 330C130 360 190 290 260 235S400 100 460 105S560 170 600 215" fill="none" stroke="#a56bff" stroke-width="4"/>
+        <g font-size="17" font-weight="700" text-anchor="middle"><path d="M110 344l-11 18h22z" fill="#ff5d6c"/><text x="150" y="362" fill="#ff5d6c">매수</text><path d="M320 100l12 16-12 16-12-16z" fill="#6fe3ff"/><text x="320" y="90" fill="#6fe3ff">다이아몬드</text><path d="M460 50l-11-18h22z" fill="#4da3ff"/><text x="505" y="46" fill="#4da3ff">매도</text></g>
+      </svg>
+      <i class="cut"></i>
+    </div>
+    <div class="base"></div>
+  </div>
+  <input type="range" id="range" min="0" max="100" value="50" aria-label="신호 없는 차트와 신호 있는 차트 비교">
+  <p class="fine">왼쪽 신호 없음 · 오른쪽 신호 있음. 이해를 돕는 예시 그림입니다.</p>
+</div></section>
 
 <section><div class="w">
   <p class="eyebrow rv">누가 가르치나</p>
@@ -302,12 +392,14 @@ nav a.on:not(.pill){color:#fff;font-weight:600}
   <details><summary>하루에 시간을 얼마나 쓰나요?</summary><p>Ai딸깍 모드는 하루 1~2번 클릭, 매일 과제는 15분 정도입니다.</p></details>
 </div></section>
 
-<section class="cta" id="apply"><div class="w">
+<section class="cta" id="apply">
+  <canvas data-chart3d="quiet" aria-hidden="true"></canvas>
+  <div class="w">
   <h2>다음 제자는<br><span class="xdr">당신 차례.</span></h2>
   <p class="copy" style="margin:0 auto">내 실력을 쌓아 내 힘으로 서고, 가족과 웃는 날을 위해.<br><b>첫걸음은 1분 신청입니다.</b></p>
   <div class="btns">
     <a class="pill" href="https://james-cloud-crm.james-cloud-crm.workers.dev/j" target="_blank" rel="noopener">✍ 제자과정 신청하기</a>
-    <a class="more" href="https://t.me/Armystudy2030bot?start=room" target="_blank" rel="noopener">텔레그램방 먼저 보기 ›</a>
+    <a class="more" href="https://t.me/armytrader_james" target="_blank" rel="noopener">텔레그램방 먼저 보기 ›</a>
     <a class="more" href="http://qr.kakao.com/talk/qZmP2b6qL_EWF7DkqtPy4_B_JlM-" target="_blank" rel="noopener">카카오톡 문의 ›</a>
   </div>
   <p class="fine" style="margin-top:30px">문의 010-3303-7214 · 제임스 대표 직통 문자 010-2758-3576</p>
@@ -399,7 +491,7 @@ mark(0); label();
 
 // 스크롤 연동: 진행 막대, 신호, 확대 글자, 신호 설명, 메뉴, 따라다니는 버튼
 const zoom = document.getElementById('zoom'), giant = document.getElementById('giant'), after = document.getElementById('after'),
-      tell = document.getElementById('signals'), items = [...tell.querySelectorAll('.item')], layers = [...tell.querySelectorAll('.layer')],
+      tell = document.getElementById('signals'), items = [...tell.querySelectorAll('.say')], tiles = [...tell.querySelectorAll('.tile')], layers = [...tell.querySelectorAll('.layer')],
       sigs = [...document.querySelectorAll('.sig')], bar = document.getElementById('bar'), float = document.getElementById('float'),
       links = [...document.querySelectorAll('nav a[href^="#"]:not(.pill)')], applyBox = document.getElementById('apply');
 const through = el => { const r = el.getBoundingClientRect(); return clamp((52 - r.top) / (r.height - innerHeight + 52)); };
@@ -418,9 +510,32 @@ function more(){
   after.style.opacity = clamp((z - .5) * 4);
   const n = Math.min(items.length - 1, Math.floor(through(tell) * items.length));
   items.forEach((x, i) => x.classList.toggle('on', i === n));
+  tiles.forEach((x, i) => x.classList.toggle('on', i === n));
   layers.forEach((x, i) => x.classList.toggle('on', i === n));
 }
 addEventListener('scroll', more, {passive:true}); addEventListener('resize', more); more();
+
+// 신호 타일, 설명 창, 비교 막대
+document.querySelectorAll('.tile').forEach((b, i) => b.addEventListener('click', () => {
+  if (reduce) return;
+  const el = document.getElementById('signals'), r = el.getBoundingClientRect();
+  scrollTo({top: scrollY + r.top - 52 + (r.height - innerHeight + 52) * (i + .5) / 3, behavior: 'smooth'});
+}));
+const guide = document.getElementById('guide');
+document.getElementById('more').onclick = () => guide.showModal();
+guide.querySelector('.x').onclick = () => guide.close();
+guide.addEventListener('click', e => { if (e.target === guide) guide.close(); });
+const compare = document.getElementById('compare'), range = document.getElementById('range');
+let touched = false;
+const cut = v => compare.style.setProperty('--cut', v + '%');
+range.addEventListener('input', () => { touched = true; cut(range.value); });
+if (!reduce) addEventListener('scroll', () => {
+  if (touched) return;
+  const r = compare.getBoundingClientRect();
+  const v = 90 - 80 * clamp((innerHeight - r.top) / (innerHeight * .9));
+  range.value = v; cut(v);
+}, {passive:true});
 </script>
+<script src="chart3d.js"></script>
 </body>
 </html>
