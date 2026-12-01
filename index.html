@@ -191,6 +191,11 @@ section{padding:88px 0}
 .rail.paused .track{animation-play-state:paused}
 @media(hover:hover){.rail:hover .track{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.rail{overflow-x:auto}.rail figure[aria-hidden]{display:none}}
+.gift{margin-top:16px;border:2px solid #ffb331;border-radius:18px;padding:16px;background:rgba(255,179,49,.12);text-align:left}
+.gift .gift-title{font-weight:800;font-size:18px;color:#ff9d00;margin-bottom:8px}
+.gift label.agree{margin-top:0 !important}
+.gift input{width:24px !important;height:24px !important;accent-color:#ff9d00}
+.gift .gift-note{font-size:12px;line-height:1.7;color:#8e8e93;margin-top:8px}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
@@ -405,7 +410,11 @@ section{padding:88px 0}
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용(국외 저장 포함)에 동의하며, 만 19세 이상이고 손실 위험이 있음을 확인합니다. <a href="privacy.html" target="_blank" style="text-decoration:underline">자세히</a></span></label>
     <p class="fine">수집: 이름, 휴대폰 번호, 답변 / 목적: 줌 링크 발송·수업 안내 / 보유: 동의 철회 시까지 / 거부하면 신청할 수 없습니다.</p>
-    <label class="agree"><input type="checkbox" name="marketing"><span>[선택] 교육·행사 안내 광고 문자 수신에 동의합니다.</span></label>
+    <div class="gift">
+      <p class="gift-title">🎁 선택 혜택 · 왕초보 매매 기법서(PDF) 무료</p>
+      <label class="agree"><input type="checkbox" name="marketing"><span><b>[선택] 교육·행사 안내 광고 문자를 받고, 기법서도 받겠습니다.</b></span></label>
+      <p class="gift-note">체크하신 분께 12월 5일 강의 후 문자로 PDF 링크를 보내드립니다. 체크하지 않아도 무료 특강 신청은 그대로 됩니다. 광고 문자는 "수신거부" 답장으로 언제든 중단할 수 있습니다.</p>
+    </div>
     <button class="pill" type="submit">무료 신청하기</button>
     <p class="fine" data-note style="margin-top:10px">신청하면 줌 링크를 문자로 보내드립니다.</p>
     <p id="msg" data-msg role="status" hidden></p>
