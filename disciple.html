@@ -198,6 +198,15 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
 .desc b{color:#f5f5f7}
 @media(max-width:734px){.viewer{aspect-ratio:4/5;border-width:7px;border-bottom-width:12px;border-radius:16px 16px 3px 3px}.tabs{justify-content:flex-start}.tabs button{font-size:17px}.desc{font-size:19px;line-height:28px;min-height:140px}}
 @media(prefers-reduced-motion:reduce){.cam,#ring{transition:none;animation:none}}
+
+/* 첫 화면: 스크롤 없이 한 번에 보임 + 움직이는 배경 차트 */
+.open{height:auto}
+.open .stage{position:relative;top:0;height:auto;min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);padding:24px 0 32px;isolation:isolate}
+#herobg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.9}
+.open .stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.7) 88%,#000)}
+.open .mac{width:min(780px,88vw,calc((100vh - 400px) * 1.6));min-width:min(320px,88vw)}
+.open .title{text-align:center;padding-top:20px}
+.open .title p.fine{color:#a1a1a6}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -206,6 +215,7 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
 
 <main>
 <div class="open" id="open"><div class="stage">
+  <canvas id="herobg" aria-hidden="true"></canvas>
   <div class="mac"><div class="lid" id="lid"><div class="screen">
     <svg viewBox="0 0 640 380" role="img" aria-label="매매 신호가 표시된 설명용 차트 화면">
       <g stroke="#ffffff14"><path d="M0 95H640M0 190H640M0 285H640"/></g>
@@ -423,13 +433,9 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 const words = document.getElementById('words');
 words.innerHTML = words.textContent.trim().split(' ').map(w => '<span>' + w + '</span>').join(' ');
-const spans = [...words.children], open = document.getElementById('open'), lid = document.getElementById('lid');
+const spans = [...words.children], open = document.getElementById('open');
 const clamp = v => Math.min(1, Math.max(0, v));
 function onScroll(){
-  const r = open.getBoundingClientRect();
-  const p = clamp((52 - r.top) / (r.height - innerHeight) * 1.5);
-  lid.style.transform = 'rotateX(' + (-48 * (1 - p)) + 'deg)';
-  lid.firstElementChild.style.opacity = .4 + .6 * p;
   const t = words.getBoundingClientRect();
   const q = clamp((innerHeight * .85 - t.top) / (t.height + innerHeight * .3));
   spans.forEach((s, i) => s.style.opacity = i < q * spans.length ? 1 : .16);
@@ -495,7 +501,7 @@ mark(0); label();
 // 스크롤 연동: 진행 막대, 신호, 확대 글자, 신호 설명, 메뉴, 따라다니는 버튼
 const zoom = document.getElementById('zoom'), giant = document.getElementById('giant'), after = document.getElementById('after'),
       tell = document.getElementById('signals'), items = [...tell.querySelectorAll('.say')], tiles = [...tell.querySelectorAll('.tile')], layers = [...tell.querySelectorAll('.layer')],
-      sigs = [...document.querySelectorAll('.sig')], bar = document.getElementById('bar'), float = document.getElementById('float'),
+      bar = document.getElementById('bar'), float = document.getElementById('float'),
       links = [...document.querySelectorAll('nav a[href^="#"]:not(.pill)')], applyBox = document.getElementById('apply');
 const through = el => { const r = el.getBoundingClientRect(); return clamp((52 - r.top) / (r.height - innerHeight + 52)); };
 function more(){
@@ -505,8 +511,6 @@ function more(){
   links.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el.getBoundingClientRect().top < innerHeight * .5) here = a.getAttribute('href'); });
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
   if (reduce) return;
-  const p = through(open) * 1.5;
-  sigs.forEach(g => g.classList.toggle('off', p < +g.dataset.at));
   const z = through(zoom);
   giant.style.transform = 'scale(' + (.35 + .65 * clamp(z * 1.6)) + ')';
   giant.style.opacity = .15 + .85 * clamp(z * 2);
@@ -529,6 +533,7 @@ document.getElementById('more').onclick = () => guide.showModal();
 guide.querySelector('.x').onclick = () => guide.close();
 guide.addEventListener('click', e => { if (e.target === guide) guide.close(); });
 </script>
+<script src="herobg.js"></script>
 <script src="chart3d.js"></script>
 <script src="viewer.js"></script>
 </body>
