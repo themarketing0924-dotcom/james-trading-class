@@ -133,6 +133,11 @@ section{padding:88px 0}
 .proof .icon{font-size:44px;margin-bottom:12px}
 .proof h3{font-size:22px;margin-bottom:8px}
 @media(max-width:734px){.proof{grid-template-columns:1fr}}
+/* 작은 휴대폰 */
+@media(max-width:734px) and (max-height:640px){.phone{width:166px;height:290px}.screen{padding:30px 10px 10px;gap:6px}.screen svg{width:80%}.click{width:80px;height:80px;font-size:18px}.chk{padding:6px 8px;font-size:11px}.pair h3{font-size:24px}.deck{height:290px}}
+/* 가로로 돌린 휴대폰처럼 낮은 화면 */
+@media(max-height:520px){.fix .cols{grid-template-columns:auto 1fr;gap:28px;text-align:left}.phone{width:140px;height:260px;border-radius:28px;border-width:6px}.phone::before{width:44px;height:12px;margin-left:-22px;top:6px}.screen{padding:24px 8px 8px;gap:5px}.screen strong{font-size:13px}.screen small{font-size:10px}.screen svg{width:80%}.click{width:70px;height:70px;font-size:15px}.chk{padding:5px 7px;font-size:10px}.pair h3{font-size:24px;margin:4px 0}.pair p,.pair .prob{font-size:15px}
+.stage h2{font-size:28px}.deck{height:190px;margin-top:14px}.why{padding:16px 20px;gap:6px}.why h3{font-size:22px}.why p{font-size:14px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
