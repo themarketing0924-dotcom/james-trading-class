@@ -70,7 +70,6 @@ section{padding:130px 0;text-align:center}
 /* 차트 */
 .board{perspective:1300px;margin-top:50px}
 #tilt{width:100%;display:block;border-radius:18px;border:8px solid #17171a;box-shadow:0 60px 100px rgba(60,80,220,.35);transform-origin:50% 100%}
-.space canvas{display:block;width:100%;height:min(52vh,520px);margin-top:20px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:56px 0 24px}
 .stats div{border-top:1px solid #424245;padding-top:20px}
 .stats b{display:block;font-size:clamp(46px,7.4vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1.15}
@@ -194,8 +193,6 @@ section{padding:88px 0}
   <h2 class="rv">이렇게 보입니다.</h2>
   <div class="board" data-board><img id="tilt" src="images/triple.png" alt="아미트레이더 실제 차트 세 화면" loading="lazy"></div>
   <p class="fine" style="margin-top:20px">2026년 11월 30일 화면 예시입니다. 지난 화면이며 모든 신호가 맞는 것은 아닙니다. 읽는 법은 강의에서 공개합니다.</p>
-  <canvas data-chart3d role="img" aria-label="입체 차트 애니메이션"></canvas>
-  <p class="fine">이해를 돕는 애니메이션이며 실제 시세가 아닙니다.</p>
 </div></section>
 
 <section class="gray"><div class="w">
@@ -247,7 +244,6 @@ section{padding:88px 0}
   <p>상호: 제임스투자그룹 · 대표자: [입력 필요] · 사업자등록번호: [입력 필요] · 신고·등록번호: [입력 필요] · 주소: [입력 필요]</p>
 </div></footer>
 
-<script src="chart3d.js"></script>
 <script>
 // 구글 폼 "신청 링크"를 넣으면 문자 신청 대신 구글 폼 버튼이 나옵니다.
 const FORM_URL = '';
