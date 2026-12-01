@@ -202,6 +202,15 @@ a[href*="t.me/armytrader_james"]:not(.pill):not(.btn){color:#2997ff;font-weight:
 .why.solve{border:2px solid #b48cff;background:linear-gradient(160deg,#1b1233,#0a0716)}
 .why.solve p{color:#d9ccff;font-weight:600}
 @media(max-width:734px){.whys{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.why{min-height:0;border-radius:20px;padding:18px 10px}.why svg{width:42px;height:42px;margin-bottom:10px}.why .n{font-size:12px}.why h3{font-size:17px;margin-bottom:6px}.why p{font-size:12.5px}}
+/* 카드에 마우스를 올리거나 누르면 살짝 움직임 */
+.whys .why,.motion .whys .why.rv{cursor:pointer;transition:opacity .9s,transform .25s cubic-bezier(.2,.8,.3,1.3),box-shadow .25s,border-color .25s}
+@media(hover:hover){
+.whys .why:hover,.motion .whys .why.rv.in:hover{transform:translateY(-8px) scale(1.035);border-color:#9a8cff;box-shadow:0 20px 44px rgba(120,90,255,.32)}
+.whys .why:hover svg{animation:wiggle .55s ease-in-out}
+}
+.whys .why:active,.motion .whys .why.rv.in:active{transform:scale(.96);border-color:#9a8cff}
+@keyframes wiggle{25%{transform:rotate(-10deg) scale(1.14)}60%{transform:rotate(8deg) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.whys .why,.whys .why:hover,.whys .why:active{transform:none;transition:none}.whys .why:hover svg{animation:none}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
