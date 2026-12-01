@@ -159,14 +159,6 @@ section{padding:88px 0}
 .howto span{display:block;color:#d2d2d7;font-size:15px}
 .roomtitle{margin-top:44px;font-weight:700;font-size:19px}
 .cards{margin-top:20px}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
-.rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 min(460px,86%);scroll-snap-align:center}
-.rail img{display:block;width:100%;height:auto;border-radius:18px}
-.rail figcaption{margin-top:12px;font-weight:600;color:#d2d2d7;font-size:15px}
-.dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.dots button{width:9px;height:9px;border-radius:9px;border:0;padding:0;background:#55555c;cursor:pointer;transition:width .3s}
-.dots button.on{width:30px;background:#fff}
 .caution{text-align:left;max-width:760px;margin:30px auto 0;border:1px solid #6b5a2a;background:#1d1a10;border-radius:18px;padding:20px 22px;font-size:15px;line-height:1.7}
 .caution ul{padding-left:18px;margin-top:8px;color:#d2d2d7}
 .curri{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px;text-align:left}
@@ -190,6 +182,15 @@ section{padding:88px 0}
 .motion .steps .step{opacity:0;transform:translateY(28px);transition:opacity .5s,transform .5s}
 .motion .steps.in .step{opacity:1;transform:none}
 @media(max-width:734px){.steps{gap:12px;margin-top:28px}.steps .step{padding:18px 16px}.steps .step .big{font-size:36px;margin-bottom:6px}}
+.rail{overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.track{display:flex;width:max-content;animation:flow 28s linear infinite}
+.rail figure{width:min(420px,78vw);margin-right:18px;flex:none}
+.rail img{display:block;width:100%;height:auto;border-radius:18px}
+.rail figcaption{margin-top:12px;font-weight:600;color:#d2d2d7;font-size:15px}
+@keyframes flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.rail.paused .track{animation-play-state:paused}
+@media(hover:hover){.rail:hover .track{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.rail{overflow-x:auto}.rail figure[aria-hidden]{display:none}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
@@ -296,17 +297,27 @@ section{padding:88px 0}
   <p class="sub">12월 5일(토) 오후 4시.<br><b>따로 가입하거나 인증할 필요 없이,</b><br>신청하고 줌에 들어오면 볼 수 있습니다.</p>
   <p class="roomtitle">2026년 11월 30일, 제자방에 올라온 결과 카드</p>
   <div class="cards rv">
-    <div class="rail" id="rail" tabindex="0" aria-label="결과 카드, 옆으로 넘겨 보세요">
-      <figure><img src="images/card-524.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 524.68달러" width="858" height="478">
+    <div class="rail" id="rail" aria-label="결과 카드. 누르면 멈춥니다">
+      <div class="track">
+        <figure><img src="images/card-524.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 524.68달러" width="858" height="478">
         <figcaption>본계좌 $74.24 + 복사매매 프랍 6계좌 $450.44</figcaption></figure>
-      <figure><img src="images/card-426.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 426.33달러" width="858" height="478">
+        <figure><img src="images/card-426.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 426.33달러" width="858" height="478">
         <figcaption>본계좌 $212.97 + 복사매매 프랍 6계좌 $213.36</figcaption></figure>
-      <figure><img src="images/card-790.png" alt="자비스 결과 카드: 2026년 11월 30일, 5계좌 합계 790.50달러" width="858" height="478">
+        <figure><img src="images/card-790.png" alt="자비스 결과 카드: 2026년 11월 30일, 5계좌 합계 790.50달러" width="858" height="478">
         <figcaption>본계좌 $157.50 + 복사매매 프랍 4계좌 $633.00</figcaption></figure>
-      <figure><img src="images/card-850.png" alt="자비스 결과 카드: 2026년 11월 30일, 2계좌 합계 850.36달러" width="858" height="478">
+        <figure><img src="images/card-850.png" alt="자비스 결과 카드: 2026년 11월 30일, 2계좌 합계 850.36달러" width="858" height="478">
         <figcaption>본계좌 $441.04 + 복사매매 프랍 1계좌 $409.32</figcaption></figure>
+        <figure aria-hidden="true"><img src="images/card-524.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 524.68달러" width="858" height="478">
+        <figcaption>본계좌 $74.24 + 복사매매 프랍 6계좌 $450.44</figcaption></figure>
+        <figure aria-hidden="true"><img src="images/card-426.png" alt="자비스 결과 카드: 2026년 11월 30일, 7계좌 합계 426.33달러" width="858" height="478">
+        <figcaption>본계좌 $212.97 + 복사매매 프랍 6계좌 $213.36</figcaption></figure>
+        <figure aria-hidden="true"><img src="images/card-790.png" alt="자비스 결과 카드: 2026년 11월 30일, 5계좌 합계 790.50달러" width="858" height="478">
+        <figcaption>본계좌 $157.50 + 복사매매 프랍 4계좌 $633.00</figcaption></figure>
+        <figure aria-hidden="true"><img src="images/card-850.png" alt="자비스 결과 카드: 2026년 11월 30일, 2계좌 합계 850.36달러" width="858" height="478">
+        <figcaption>본계좌 $441.04 + 복사매매 프랍 1계좌 $409.32</figcaption></figure>
+      </div>
     </div>
-    <div class="dots" id="dots"></div>
+    <p class="fine" style="margin-top:6px">카드를 누르면 멈추고, 다시 누르면 움직입니다.</p>
   </div>
   <div class="caution">
     <b>이 화면을 보기 전에 꼭 확인하세요</b>
@@ -475,25 +486,8 @@ let ticking = false;
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } };
 addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); frame();
 
-// 결과 카드: 보일 때 한 장씩 넘김. 손대면 멈춤
-(function(){
-  const rail = $('#rail'), items = [...rail.children], dots = $('#dots');
-  let i = 0, seen = false, touched = false;
-  const left = k => items[k].offsetLeft - items[0].offsetLeft - (rail.clientWidth - items[k].offsetWidth) / 2;
-  const go = k => rail.scrollTo({left: left(k), behavior: motion ? 'smooth' : 'auto'});
-  items.forEach((_, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번째 카드'); b.onclick = () => { touched = true; go(k); }; dots.appendChild(b); });
-  const mark = () => {
-    let best = 0, gap = Infinity;
-    items.forEach((_, k) => { const g = Math.abs(left(k) - rail.scrollLeft); if (g < gap) { gap = g; best = k; } });
-    if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) best = items.length - 1;
-    i = best; [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
-  };
-  rail.addEventListener('scroll', mark, {passive:true});
-  ['pointerdown','touchstart','wheel','keydown'].forEach(t => rail.addEventListener(t, () => touched = true, {passive:true}));
-  new IntersectionObserver(es => seen = es[0].isIntersecting, {threshold:.5}).observe(rail);
-  mark();
-  if (motion) setInterval(() => { if (seen && !touched) go(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4 ? 0 : i + 1); }, 3000);
-})();
+// 결과 카드: 누르면 멈추고 다시 누르면 움직임
+$('#rail').addEventListener('click', e => e.currentTarget.classList.toggle('paused'));
 
 // 세 단계 카드: 보이기 시작하면 세 장을 동시에 표시
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { es[0].target.classList.add('in'); o.disconnect(); } }, {rootMargin:'0px 0px -5% 0px'}).observe($('[data-steps]'));
