@@ -38,12 +38,6 @@ section{padding:130px 0;text-align:center}
 .hero .xdr{background-image:linear-gradient(90deg,#ffb27d,#ff6a96 32%,#bd8cff 64%,#5fcaff);text-shadow:none;filter:brightness(1.1)}
 #heroin{transform-origin:50% 70%;text-shadow:0 3px 20px rgba(0,0,0,.8)}
 .badge{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:980px;padding:7px 18px;font-weight:600;font-size:15px;margin-bottom:24px;background:rgba(0,0,0,.35)}
-/* 이유: 깊이에서 날아오는 카드 */
-.deck{position:relative;perspective:1200px;width:min(620px,100%);height:340px;margin:34px auto 0}
-.why{position:absolute;inset:0;border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:linear-gradient(160deg,#232328,#0f0f12);border:1px solid #38383e;box-shadow:0 30px 70px rgba(0,0,0,.7)}
-.why .n{font-size:15px;font-weight:700;color:#ff4f61}
-.why h3{font-size:clamp(25px,4.2vw,40px);line-height:1.3;letter-spacing:-.02em}
-.why p{color:#a1a1a6;font-size:clamp(16px,2.2vw,20px)}
 /* 전환 */
 .turn{perspective:900px}
 #turnin{transform-origin:50% 100%}
@@ -111,15 +105,12 @@ footer p{margin-bottom:10px}
 .motion .rv{opacity:0;transform:perspective(900px) translateY(60px) rotateX(18deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .motion .rv.in{opacity:1;transform:none}
 /* 움직임을 끈 경우: 모두 차례로 보이기 */
-html:not(.motion) .deck{height:auto;display:grid;gap:14px}
-html:not(.motion) .why{position:static}
 html:not(.motion) .pair{display:block}
 html:not(.motion) .pair>div{opacity:1;transform:none;margin-bottom:36px}
 html:not(.motion) .screen:first-child{opacity:1;transform:none}
 @media(max-width:734px){
 section{padding:88px 0}
 .steps,.stats{grid-template-columns:1fr}.step{padding:28px 22px}
-.deck{height:320px}
 .fix .cols{grid-template-columns:1fr;gap:14px;text-align:center}
 .phone{width:200px;height:360px;border-radius:34px;border-width:7px}
 .phone::before{width:58px;height:16px;margin-left:-29px;top:8px}
@@ -200,6 +191,17 @@ a[href*="t.me/armytrader_james"]:not(.pill):not(.btn){color:#2997ff;font-weight:
 .gift .gift-list{list-style:none;margin:0 0 14px;padding:0;font-size:15px;line-height:1.6}
 .gift .gift-list li{padding:6px 0 6px 24px;position:relative;border-bottom:1px solid rgba(255,179,49,.3)}
 .gift .gift-list li::before{content:"✓";position:absolute;left:2px;color:#ff9d00;font-weight:800}
+/* 못 버는 이유: 한 번에 펼친 아이콘 카드 */
+.reasons{background:#0d0d0f}
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.why{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000;border:1px solid #2c2c31;border-radius:28px;padding:34px 20px;min-height:290px}
+.why svg{width:64px;height:64px;margin-bottom:18px}
+.why .n{font-size:14px;font-weight:700;color:#8f8f96;margin-bottom:6px}
+.why h3{font-size:26px;line-height:1.3;letter-spacing:-.02em;margin-bottom:10px}
+.why p{color:#a1a1a6;font-size:16px;line-height:1.55}
+.why.solve{border:2px solid #b48cff;background:linear-gradient(160deg,#1b1233,#0a0716)}
+.why.solve p{color:#d9ccff;font-weight:600}
+@media(max-width:734px){.whys{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.why{min-height:0;border-radius:20px;padding:18px 10px}.why svg{width:42px;height:42px;margin-bottom:10px}.why .n{font-size:12px}.why h3{font-size:17px;margin-bottom:6px}.why p{font-size:12.5px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
@@ -225,18 +227,19 @@ a[href*="t.me/armytrader_james"]:not(.pill):not(.btn){color:#2997ff;font-weight:
   <p class="fine rv" style="margin-top:18px">Chague, De-Losso, Giovannetti "Day Trading for a Living?" · 2013~2015년 시작자 대상</p>
 </div></section>
 
-<div class="pin" style="--h:420vh" data-pin="why"><div class="stage">
-  <h2>못 버는 이유,<br>다섯 가지.</h2>
-  <div class="deck">
-    <div class="why"><span class="n">이유 1</span><h3>어디서 들어갈지<br>모릅니다</h3><p>오르면 따라 사고, 내리면 겁나서 팝니다.</p></div>
-    <div class="why"><span class="n">이유 2</span><h3>알아도<br>손이 늦습니다</h3><p>가격과 수량을 넣는 사이에 자리가 지나갑니다.</p></div>
-    <div class="why"><span class="n">이유 3</span><h3>감정이 대신<br>결정합니다</h3><p>욕심에 더 들고, 아까워서 손절을 미룹니다.</p></div>
-    <div class="why"><span class="n">이유 4</span><h3>하루 종일<br>볼 수 없습니다</h3><p>일하고, 가게를 보고, 가족을 돌봐야 합니다.</p></div>
-    <div class="why"><span class="n">이유 5</span><h3>그때그때<br>기준이 바뀝니다</h3><p>어제의 방법과 오늘의 방법이 다릅니다.</p></div>
+<section class="reasons"><div class="w">
+  <h2 class="rv">못 버는 이유,<br>다섯 가지.</h2>
+  <div class="whys">
+      <article class="why rv"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ff6b78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg><span class="n">이유 1</span><h3>어디서 들어갈지<br>모릅니다</h3><p>오르면 따라 사고, 내리면 겁나서 팝니다.</p></article>
+      <article class="why rv"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ff9f43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 10 27h13l-3 17 18-24H25z"/></svg><span class="n">이유 2</span><h3>알아도<br>손이 늦습니다</h3><p>가격과 수량을 넣는 사이에 자리가 지나갑니다.</p></article>
+      <article class="why rv"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ff5fa2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/><path d="M9 23h9l3-6 5 11 3-5h10"/></svg><span class="n">이유 3</span><h3>감정이 대신<br>결정합니다</h3><p>욕심에 더 들고, 아까워서 손절을 미룹니다.</p></article>
+      <article class="why rv"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#7ee08a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l9 6"/></svg><span class="n">이유 4</span><h3>하루 종일<br>볼 수 없습니다</h3><p>일하고, 가게를 보고, 가족을 돌봐야 합니다.</p></article>
+      <article class="why rv"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#5fc8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h8c9 0 11 20 20 20h8M6 34h8c4 0 6-4 8-7M29 18c2-2 3-4 5-4h8"/><path d="m37 9 5 5-5 5M37 29l5 5-5 5"/></svg><span class="n">이유 5</span><h3>그때그때<br>기준이 바뀝니다</h3><p>어제의 방법과 오늘의 방법이 다릅니다.</p></article>
+      <a class="why solve rv" href="#solve"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b48cff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="30" height="24" rx="8"/><path d="M24 15V8M4 25v6M44 25v6M19 32h10"/><circle cx="24" cy="6" r="2.5"/><circle cx="18" cy="25" r="2"/><circle cx="30" cy="25" r="2"/></svg><span class="n">그래서</span><h3>봇에게<br>맡깁니다</h3><p>Ai자비스가 어떻게 돕는지 보기 ↓</p></a>
   </div>
-</div></div>
+</div></section>
 
-<section class="turn" data-turn><div class="w"><div id="turnin">
+<section class="turn" id="solve" data-turn><div class="w"><div id="turnin">
   <p class="eyebrow">그래서</p>
   <h2>사람이 어려운 일은<br><span class="xdr">봇에게.</span></h2>
   <p class="sub">제임스 대표의 20년 매매 기법을 담은<br><b>Ai자비스 트레이딩봇.</b></p>
@@ -471,21 +474,12 @@ if (motion) $$('[data-count]').forEach(el => counter.observe(el));
 // 스크롤 연동 입체 효과
 const through = el => { const r = el.getBoundingClientRect(); return clamp((52 - r.top) / (r.height - innerHeight + 52)); };
 const enter = (el, span) => clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * span));
-const cards = $$('.why'), screens = $$('.screen'), pairs = $$('.pair>div');
+const screens = $$('.screen'), pairs = $$('.pair>div');
 function frame(){
   $('#bar').style.transform = 'scaleX(' + clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)) + ')';
   const apply = $('#apply').getBoundingClientRect();
   $('#float').classList.toggle('show', scrollY > innerHeight && (apply.top > innerHeight * .7 || apply.bottom < 0));
   if (!motion) return;
-
-  const pos = through($('[data-pin=why]')) * (cards.length - .4);
-  cards.forEach((c, i) => {
-    const d = pos - i; // 음수: 아직 뒤쪽, 0: 정면, 양수: 지나감
-    let t, o;
-    if (d < 0) { t = 'translate3d(0,' + (-d * 26) + 'px,' + (d * 260) + 'px)'; o = clamp(1 + d * .45); }
-    else { const out = i === cards.length - 1 ? 0 : clamp((d - .55) / .45); t = 'translate3d(' + (-out * 60) + '%,0,0) rotateY(' + (-out * 55) + 'deg)'; o = 1 - out; }
-    c.style.transform = t; c.style.opacity = o; c.style.zIndex = 20 - i;
-  });
 
   const turn = enter($('[data-turn]'), .9);
   $('#turnin').style.transform = 'rotateX(' + (65 * (1 - turn)) + 'deg) scale(' + (.7 + .3 * turn) + ')';
