@@ -14,7 +14,21 @@
     const btn = form.querySelector('button[type=submit]');
     const msg = form.querySelector('[data-msg]');
     form.noValidate = true;
-    const say = t => { msg.hidden = false; msg.textContent = t; };
+    // 문장 속 텔레그램 주소는 누르면 열리는 링크로 만듭니다
+    const say = t => {
+      msg.hidden = false;
+      msg.textContent = '';
+      t.split('t.me/armytrader_james').forEach((part, i) => {
+        if (i) {
+          const a = document.createElement('a');
+          a.href = 'https://t.me/armytrader_james'; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 't.me/armytrader_james';
+          a.style.cssText = 'color:#2997ff;font-weight:700;text-decoration:underline';
+          msg.appendChild(a);
+        }
+        msg.appendChild(document.createTextNode(part));
+      });
+    };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       msg.hidden = true;
