@@ -33,7 +33,7 @@
         const text = '[BNBG 12/5 무료 특별강의 신청]\n이름: ' + data.name + '\n연락처: ' + data.phone +
           (data.exp ? '\n경험: ' + data.exp : '') + (data.worry ? '\n고민: ' + data.worry : '') +
           '\n광고 수신: ' + (data.marketing ? '동의' : '미동의');
-        say('아직 접수 전입니다. 문자 앱에서 [보내기]를 눌러 주세요.\n앱이 열리지 않으면 010-3303-7214로 아래 내용을 보내 주세요.\n\n' + text);
+        say('아직 접수 전입니다. 문자 앱에서 [보내기]를 눌러 주세요.\n앱이 열리지 않으면 텔레그램 t.me/armytrader_james 로 아래 내용을 보내 주세요.\n\n' + text);
         location.href = 'sms:01033037214?&body=' + encodeURIComponent(text);
         return;
       }
@@ -47,7 +47,7 @@
         [...form.children].forEach(el => { if (el !== msg) el.style.display = 'none'; });
         say('✅ 신청이 접수되었습니다.\n수업 전에 줌 링크를 문자로 보내드립니다.');
       } catch (err) {
-        say('접수하지 못했습니다. 잠시 후 다시 누르거나 010-3303-7214로 문자 주세요.');
+        say('접수하지 못했습니다. 잠시 후 다시 누르거나 텔레그램 t.me/armytrader_james 로 알려 주세요.');
         btn.disabled = false; btn.textContent = label;
       }
     });
