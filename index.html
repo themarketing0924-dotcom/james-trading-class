@@ -108,7 +108,6 @@ footer p{margin-bottom:10px}
 /* 움직임이 켜진 경우에만 화면 고정 */
 .motion .pin{height:var(--h)}
 .motion .pin>.stage{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:12px;padding-bottom:12px}
-.motion .hero>.stage{min-height:0}
 .motion .rv{opacity:0;transform:perspective(900px) translateY(60px) rotateX(18deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .motion .rv.in{opacity:1;transform:none}
 /* 움직임을 끈 경우: 모두 차례로 보이기 */
@@ -136,7 +135,7 @@ section{padding:88px 0}
 <nav><div class="w"><span>Ai자비스</span><a class="pill" href="#apply">무료 신청</a></div><i id="bar"></i></nav>
 
 <main>
-<div class="pin hero" style="--h:200vh" data-pin="hero"><div class="stage">
+<div class="hero"><div class="stage">
   <video id="video" src="video/hero-slow.mp4" poster="video/hero.jpg" muted loop playsinline aria-hidden="true"></video>
   <div id="heroin">
     <span class="badge">BNBG 회원 무료 특강 · 12월 5일(토) 오후 4시</span>
@@ -295,10 +294,6 @@ function frame(){
   const apply = $('#apply').getBoundingClientRect();
   $('#float').classList.toggle('show', scrollY > innerHeight && (apply.top > innerHeight * .7 || apply.bottom < 0));
   if (!motion) return;
-
-  const h = through($('[data-pin=hero]'));
-  $('#heroin').style.transform = 'translateZ(' + (-420 * h) + 'px) rotateX(' + (28 * h) + 'deg)';
-  $('#heroin').style.opacity = 1 - clamp(h * 1.35 - .2);
 
   const pos = through($('[data-pin=why]')) * (cards.length - .4);
   cards.forEach((c, i) => {
