@@ -25,6 +25,7 @@
       if (!/^01[016789]\d{7,8}$/.test(phone)) return say('휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)');
       if (!f.agree.checked) return say('개인정보 수집·이용에 동의해 주세요.');
       if (f.website && f.website.value) return; // 자동 입력 봇
+      if (!G) return say('페이지를 새로고침한 뒤 다시 신청해 주세요.\n또는 https://forms.gle/BuTQBJLp56ixGeXs5 에서 신청할 수 있습니다.');
 
       const exp = f.exp ? f.exp.value : '';
       const body = new URLSearchParams();
