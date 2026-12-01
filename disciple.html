@@ -220,6 +220,12 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
 .legal{margin-bottom:18px;border-bottom:1px solid #8884;padding-bottom:8px;text-align:left}
 .legal p{margin-bottom:12px}
 @media(max-height:520px){.tell h2{font-size:28px;line-height:34px;margin-bottom:10px}.tell .cols{grid-template-columns:1fr 1fr;gap:20px;padding:0 20px}.tell .eyebrow{display:none}.tiles{margin-bottom:10px}.tile{width:62px;height:62px;font-size:14px}.say p{font-size:17px;line-height:24px}.say strong{font-size:15px;line-height:20px;margin-top:6px}.plus{margin-top:10px}.zoom .giant{font-size:34vh}}
+.howto{list-style:none;counter-reset:h;max-width:560px;margin:40px auto 0;text-align:left;background:#161618;border:1px solid #38383e;border-radius:22px;padding:6px 20px;color:#f5f5f7}
+.howto li{counter-increment:h;position:relative;padding:16px 0 16px 48px}
+.howto li+li{border-top:1px solid #333338}
+.howto li::before{content:counter(h);position:absolute;left:0;top:18px;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+.howto b{display:block;font-size:19px;color:#fff;flex:none}
+.howto span{display:block;color:#d2d2d7;font-size:15px}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -348,9 +354,9 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
     <div class="rv"><b class="xdr" data-count="20" data-unit="년">20년</b><span>실전투자 경력 · 미래에셋증권 본사 출신</span></div>
     <div class="rv"><b class="xdr" data-count="13" data-unit="년+">13년+</b><span>VIP 스파르타 교육</span></div>
   </div>
-  <p class="copy rv"><b>직장인, 사업가, 전문직, 자영업자, 은퇴자, 주부</b>가 배우고 있습니다. 말보다 기록을 직접 확인하세요.</p>
-  <p class="rv" style="margin-top:26px"><a class="more" href="https://cafe.naver.com/f-e/cafes/18215465/menus/1166" target="_blank" rel="noopener">제자 매매일지 게시판 보기 ›</a></p>
-  <p class="fine" style="margin-top:30px">과거 성과는 대표 개인의 결과이며 수강생의 수익을 뜻하지 않습니다. 게시글의 개인 수익 사례는 일반적인 결과가 아닐 수 있습니다.</p>
+  <p class="copy rv"><b>직장인, 사업가, 전문직, 자영업자, 은퇴자, 주부</b>가 배우고 있습니다. 말보다 기록을 강의에서 확인하세요.</p>
+  <p class="rv" style="margin-top:26px"><a class="more" href="#apply">기록은 12월 5일 줌 강의에서 공개합니다 ›</a></p>
+  <p class="fine" style="margin-top:30px">과거 성과는 대표 개인의 결과이며 수강생의 수익을 뜻하지 않습니다. 개인의 수익 사례는 일반적인 결과가 아닐 수 있습니다.</p>
 </div></section>
 
 <section class="gray"><div class="w">
@@ -423,6 +429,14 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
   <div class="w">
   <h2>다음 제자는<br><span class="xdr">당신 차례.</span></h2>
   <p class="copy" style="margin:0 auto">내 실력을 쌓아 내 힘으로 서고, 가족과 웃는 날을 위해.<br><b>첫걸음은 1분 신청입니다.</b></p>
+  <h3 style="margin-top:44px;font-size:22px">신청 후 이렇게 진행됩니다</h3>
+  <ol class="howto flow">
+    <li><b>무료 특강 신청</b><span>아래 신청서를 작성합니다.</span></li>
+    <li><b>줌 링크 받기</b><span>수업 전에 문자로 보내드립니다.</span></li>
+    <li><b>네이버 카페 가입 신청</b><span><a href="https://cafe.naver.com/sv800" target="_blank" rel="noopener" style="text-decoration:underline">아미트레이더 카페</a> · 가입 인증이 끝나야 자료를 볼 수 있습니다.</span></li>
+    <li><b>12월 5일(토) 오후 4시 강의</b><span>1부 이론, 2부 실전 매매방법.</span></li>
+    <li><b>강의 후 제자 양성과정</b><span>희망하는 분께 신청서 링크를 따로 안내합니다.</span></li>
+  </ol>
   <form id="form" data-lead="제자모집">
     <label>이름<input type="text" name="name" autocomplete="name"></label>
     <label>휴대폰 번호<input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000"></label>
@@ -436,7 +450,7 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
     <p data-msg role="status" hidden></p>
   </form>
   <div class="btns">
-    <a class="pill" href="https://james-cloud-crm.james-cloud-crm.workers.dev/j" target="_blank" rel="noopener">✍ 제자과정 바로 신청</a>
+    <a class="pill" href="https://cafe.naver.com/sv800" target="_blank" rel="noopener">네이버 카페 가입 신청</a>
     <a class="more" href="https://t.me/armytrader_james" target="_blank" rel="noopener">텔레그램방 먼저 보기 ›</a>
     <a class="more" href="http://qr.kakao.com/talk/qZmP2b6qL_EWF7DkqtPy4_B_JlM-" target="_blank" rel="noopener">카카오톡 문의 ›</a>
   </div>

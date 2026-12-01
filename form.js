@@ -1,5 +1,15 @@
 // 세 랜딩페이지 공통 신청 처리
 (function(){
+  const CAFE = 'https://cafe.naver.com/sv800';
+  // 신청 뒤 카페 가입 안내 버튼
+  const cafeButton = form => {
+    if (form.querySelector('[data-cafe]')) return;
+    const a = document.createElement('a');
+    a.href = CAFE; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-cafe', '');
+    a.textContent = '다음 단계: 네이버 카페 가입 신청 (인증 후 열람)';
+    a.style.cssText = 'display:block;margin-top:12px;text-align:center;background:#03c75a;color:#fff;border-radius:980px;padding:15px 18px;font-weight:700;font-size:16px;text-decoration:none';
+    form.appendChild(a);
+  };
   const url = window.LEAD_ENDPOINT || '';
   const online = url.indexOf('https://script.google.com/') === 0;
   document.querySelectorAll('form[data-lead]').forEach(form => {
@@ -34,6 +44,7 @@
           (data.exp ? '\n경험: ' + data.exp : '') + (data.worry ? '\n고민: ' + data.worry : '') +
           '\n광고 수신: ' + (data.marketing ? '동의' : '미동의');
         say('아직 접수 전입니다. 문자 앱에서 [보내기]를 눌러 주세요.\n앱이 열리지 않으면 텔레그램 t.me/armytrader_james 로 아래 내용을 보내 주세요.\n\n' + text);
+        cafeButton(form);
         location.href = 'sms:01033037214?&body=' + encodeURIComponent(text);
         return;
       }
@@ -46,6 +57,7 @@
         form.reset();
         [...form.children].forEach(el => { if (el !== msg) el.style.display = 'none'; });
         say('✅ 신청이 접수되었습니다.\n수업 전에 줌 링크를 문자로 보내드립니다.');
+        cafeButton(form);
       } catch (err) {
         say('접수하지 못했습니다. 잠시 후 다시 누르거나 텔레그램 t.me/armytrader_james 로 알려 주세요.');
         btn.disabled = false; btn.textContent = label;
