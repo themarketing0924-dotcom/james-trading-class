@@ -209,6 +209,14 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
 .open .title p.fine{color:#d2d2d7}
 .open .title p{text-shadow:0 2px 14px rgba(0,0,0,.95)}
 .open .title h1{filter:drop-shadow(0 2px 10px rgba(0,0,0,.95))}
+
+#form{max-width:480px;margin:36px auto 0;text-align:left}
+#form>label{display:block;font-size:14px;font-weight:600;color:#a1a1a6;margin-bottom:12px}
+#form input[type=text],#form input[type=tel],#form select{display:block;width:100%;margin-top:6px;padding:15px;border-radius:14px;border:1px solid #424245;background:#1c1c1e;color:#f5f5f7;font:500 17px inherit;font-family:inherit}
+#form>label.agree{display:flex;gap:10px;color:#f5f5f7;margin-top:14px}
+#form .agree input{width:20px;height:20px;flex:0 0 auto}
+#form button{width:100%;margin-top:16px;border:0;cursor:pointer;font-family:inherit}
+#form [data-msg]{white-space:pre-wrap;background:#1c1c1e;border-radius:14px;padding:16px;margin-top:14px;font-size:15px}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -412,8 +420,20 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
   <div class="w">
   <h2>다음 제자는<br><span class="xdr">당신 차례.</span></h2>
   <p class="copy" style="margin:0 auto">내 실력을 쌓아 내 힘으로 서고, 가족과 웃는 날을 위해.<br><b>첫걸음은 1분 신청입니다.</b></p>
+  <form id="form" data-lead="제자모집">
+    <label>이름<input type="text" name="name" autocomplete="name"></label>
+    <label>휴대폰 번호<input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000"></label>
+    <label>트레이딩 경험<select name="exp"><option>처음입니다</option><option>1년 미만</option><option>1~3년</option><option>3년 이상</option></select></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label class="agree"><input type="checkbox" name="agree"><span>[필수] 개인정보 수집·이용(국외 저장 포함)에 동의하며, 만 19세 이상이고 손실 위험이 있음을 확인합니다. <a href="privacy.html" target="_blank" style="text-decoration:underline">자세히</a></span></label>
+    <p class="fine">수집: 이름, 휴대폰 번호, 답변 / 목적: 줌 링크 발송·수업 안내 / 보유: 동의 철회 시까지 / 거부하면 신청할 수 없습니다.</p>
+    <label class="agree"><input type="checkbox" name="marketing"><span>[선택] 교육·행사 안내 광고 문자 수신에 동의합니다.</span></label>
+    <button class="pill" type="submit">무료 신청하기</button>
+    <p class="fine" data-note style="margin-top:10px">12/5 특강 줌 링크를 문자로 보내드립니다.</p>
+    <p data-msg role="status" hidden></p>
+  </form>
   <div class="btns">
-    <a class="pill" href="https://james-cloud-crm.james-cloud-crm.workers.dev/j" target="_blank" rel="noopener">✍ 제자과정 신청하기</a>
+    <a class="pill" href="https://james-cloud-crm.james-cloud-crm.workers.dev/j" target="_blank" rel="noopener">✍ 제자과정 바로 신청</a>
     <a class="more" href="https://t.me/armytrader_james" target="_blank" rel="noopener">텔레그램방 먼저 보기 ›</a>
     <a class="more" href="http://qr.kakao.com/talk/qZmP2b6qL_EWF7DkqtPy4_B_JlM-" target="_blank" rel="noopener">카카오톡 문의 ›</a>
   </div>
@@ -425,7 +445,8 @@ dialog .x{position:sticky;top:0;float:right;width:36px;height:36px;border:0;bord
 
 <footer><div class="w fine">
   <p>해외선물·파생상품 거래는 위험이 매우 높으며 원금 전부를 잃을 수 있고, 원금을 넘는 손실이 날 수도 있습니다. 과거 성과와 매매 신호는 미래 수익을 보장하지 않으며, 모든 투자 판단과 책임은 본인에게 있습니다.</p>
-  <p>상호: 제임스투자그룹 · 대표자: [입력 필요] · 사업자등록번호: [입력 필요] · 신고·등록번호: [입력 필요] · 주소: [입력 필요]</p>
+  <p>상호: 제임스투자그룹 · 문의: 010-3303-7214 · <a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a></p>
+  <!-- 게시 전 추가: 대표자 · 사업자등록번호 · 주소 · 신고/등록번호 -->
 </div></footer>
 
 <script>
@@ -546,5 +567,7 @@ guide.addEventListener('click', e => { if (e.target === guide) guide.close(); })
 </script>
 <script src="chart3d.js"></script>
 <script src="viewer.js"></script>
+<script src="config.js"></script>
+<script src="form.js"></script>
 </body>
 </html>
