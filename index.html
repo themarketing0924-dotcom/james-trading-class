@@ -138,6 +138,19 @@ section{padding:88px 0}
 /* 가로로 돌린 휴대폰처럼 낮은 화면 */
 @media(max-height:520px){.fix .cols{grid-template-columns:auto 1fr;gap:28px;text-align:left}.phone{width:140px;height:260px;border-radius:28px;border-width:6px}.phone::before{width:44px;height:12px;margin-left:-22px;top:6px}.screen{padding:24px 8px 8px;gap:5px}.screen strong{font-size:13px}.screen small{font-size:10px}.screen svg{width:80%}.click{width:70px;height:70px;font-size:15px}.chk{padding:5px 7px;font-size:10px}.pair h3{font-size:24px;margin:4px 0}.pair p,.pair .prob{font-size:15px}
 .stage h2{font-size:28px}.deck{height:190px;margin-top:14px}.why{padding:16px 20px;gap:6px}.why h3{font-size:22px}.why p{font-size:14px}}
+/* 최신 아이폰 모양: 티타늄 테두리, 다이내믹 아일랜드, 옆면 버튼 */
+.phone{overflow:visible;width:290px;height:604px;border:0;border-radius:54px;background:#030304;box-shadow:inset 0 0 0 2px #0b0b0d,0 0 0 3px #1b1b1e,0 0 0 4px #d9d6d0,0 0 0 7px #8f8b84,0 0 0 8px #e6e3dd,0 0 0 9px #55524d,0 50px 90px rgba(80,60,220,.4)}
+.phone::before{top:17px;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#000;box-shadow:inset -24px 0 0 -8px #0a0f1f}
+.phone::after{content:"";position:absolute;inset:8px;border-radius:46px;background:linear-gradient(118deg,rgba(255,255,255,.14),transparent 30%,transparent 78%,rgba(255,255,255,.06));pointer-events:none;z-index:4}
+.screen{inset:8px;border-radius:46px}
+.hw{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#6e6a64,#e6e3dd,#7d7972)}
+.hw.a{left:-13px;top:19%;height:5%}.hw.v1{left:-13px;top:27%;height:9%}.hw.v2{left:-13px;top:38%;height:9%}.hw.p{right:-13px;top:30%;height:14%}.hw.c{right:-12px;top:64%;height:9%}
+.statusbar{position:absolute;top:23px;left:34px;right:34px;z-index:5;display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#fff}
+.homebar{position:absolute;bottom:16px;left:33%;width:34%;height:5px;border-radius:5px;background:#fff;opacity:.85;z-index:5}
+@media(max-width:734px){.phone{width:204px;height:420px;border-radius:40px;border-width:0}.phone::before{top:11px;width:62px;height:18px;margin-left:-31px}.phone::after,.screen{inset:6px;border-radius:34px}.statusbar{top:13px;left:22px;right:22px;font-size:10px}.homebar{bottom:11px;height:4px}.screen{padding:34px 12px 18px}}
+@media(max-width:734px) and (max-height:700px){.phone{width:166px;height:342px;border-radius:33px}.phone::before{top:10px;width:50px;height:15px;margin-left:-25px}.phone::after,.screen{border-radius:28px}.statusbar{display:none}}
+@media(max-height:520px){.phone{width:136px;height:280px;border-radius:28px}.phone::before{top:8px;width:40px;height:12px;margin-left:-20px}.phone::after,.screen{inset:5px;border-radius:23px}.statusbar,.homebar{display:none}}
+@media(max-width:734px){.phonebox{margin-bottom:10px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
@@ -182,6 +195,8 @@ section{padding:88px 0}
 
 <div class="pin fix" style="--h:460vh" data-pin="fix"><div class="stage"><div class="cols">
   <div class="phonebox"><div class="phone" id="phone">
+    <i class="hw a"></i><i class="hw v1"></i><i class="hw v2"></i><i class="hw p"></i><i class="hw c"></i>
+    <div class="statusbar" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div><i class="homebar"></i>
     <div class="screen on"><strong>신호가 뜹니다</strong>
       <svg viewBox="0 0 240 130" aria-hidden="true"><path d="M5 40 40 75 70 105 100 80 130 85 165 45 200 25 235 55" fill="none" stroke="#f5f5f7" stroke-width="3"/><path d="M70 112l-9 15h18z" fill="#ff5d6c"/><path d="M200 18l-9-15h18z" fill="#4da3ff"/></svg>
       <small>설명용 예시 화면</small></div>
