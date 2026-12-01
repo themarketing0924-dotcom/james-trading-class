@@ -213,6 +213,42 @@ a[href*="t.me/armytrader_james"]:not(.pill):not(.btn){color:#2997ff;font-weight:
 .whys .why:active,.motion .whys .why.rv.in:active{transform:scale(.96);border-color:#9a8cff}
 @keyframes wiggle{25%{transform:rotate(-10deg) scale(1.14)}60%{transform:rotate(8deg) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.whys .why,.whys .why:hover,.whys .why:active{transform:none;transition:none}.whys .why:hover svg{animation:none}}
+/* 간격과 크기: apple.com MacBook Pro 페이지에서 잰 값
+   가로: 화면의 87.5% (좌우 6.25%), 최대 1260px / 세로: PC 144, 아이패드 120, 휴대폰 112 */
+.w,nav .w{width:87.5%;max-width:1260px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+section{padding:144px 0}
+.stage,.hero .stage{padding-left:6.25vw;padding-right:6.25vw}
+.fix .cols{width:100%;max-width:1260px;gap:60px}
+h1{font-size:80px;line-height:92px}
+h2{font-size:56px;line-height:66px}
+.sub{font-size:28px;line-height:36px;margin-top:28px}
+.eyebrow{font-size:24px;line-height:31px;margin-bottom:12px}
+.whys,.steps,.curri,.stats{gap:20px}
+.whys,.steps,.curri{margin-top:56px}
+.why,.steps .step,.curri .part{border-radius:28px}
+#tilt{max-width:1080px}
+.legal{text-align:left}
+@media(max-width:1068px){
+section{padding:120px 0}
+h1{font-size:64px;line-height:75px}
+h2{font-size:48px;line-height:57px}
+.sub{font-size:24px;line-height:32px}
+.eyebrow{font-size:21px;line-height:27px}
+.fix .cols{gap:32px}
+}
+@media(max-width:734px){
+section{padding:112px 0}
+h1{font-size:40px;line-height:48px}
+h2{font-size:32px;line-height:39px}
+.sub{font-size:19px;line-height:28px;margin-top:20px}
+.eyebrow{font-size:19px;line-height:25px}
+.whys{gap:12px}.steps,.curri,.stats{gap:12px}
+.whys,.steps,.curri{margin-top:36px}
+.why,.steps .step,.curri .part{border-radius:20px}
+.fix .cols{gap:14px}
+}
+@media(max-width:360px){h1{font-size:34px;line-height:42px}h2{font-size:28px;line-height:35px}}
+@media(max-height:520px){section{padding:72px 0}.stage h2{font-size:28px;line-height:34px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
