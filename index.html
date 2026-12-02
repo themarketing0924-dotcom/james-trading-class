@@ -259,6 +259,32 @@ h2{font-size:32px;line-height:39px}
 }
 @media(max-width:360px){h1{font-size:34px;line-height:42px}h2{font-size:28px;line-height:35px}}
 @media(max-height:520px){section{padding:72px 0}.stage h2{font-size:28px;line-height:34px}}
+/* 커리큘럼: 맥북 페이지처럼 가운데 정렬, 큰 글씨 (PC 2칸, 아이패드·휴대폰 1칸) */
+#curriculum .w{text-align:center}
+.curri{text-align:center;align-items:stretch}
+.curri .part{padding:56px 40px 36px;display:flex;flex-direction:column;align-items:center}
+.curri .tag{font-size:17px;line-height:24px;padding:6px 18px;margin-bottom:22px}
+.curri h3{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.015em;margin-bottom:32px}
+.curri ol{width:100%}
+.curri li{padding:28px 0;text-align:center}
+.curri li::before{position:static;display:block;font-size:17px;line-height:24px;margin-bottom:8px}
+.curri small{font-size:17px;line-height:24px;margin-bottom:6px}
+.curri b{font-size:28px;line-height:36px;margin:0 0 8px;letter-spacing:-.01em}
+.curri span{font-size:19px;line-height:28px;max-width:30em;margin:0 auto}
+@media(max-width:1068px){
+.curri{grid-template-columns:1fr;max-width:734px;margin-left:auto;margin-right:auto}
+.curri .part{padding:48px 32px 28px}
+.curri h3{font-size:34px;line-height:42px}
+.curri b{font-size:26px;line-height:33px}
+}
+@media(max-width:734px){
+.curri .part{padding:36px 20px 16px}
+.curri h3{font-size:28px;line-height:35px;margin-bottom:24px}
+.curri li{padding:24px 0}
+.curri b{font-size:22px;line-height:29px}
+.curri small,.curri li::before{font-size:15px;line-height:21px}
+.curri span{font-size:17px;line-height:25px}
+}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='motion'</script>
 </head>
