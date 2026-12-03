@@ -303,7 +303,7 @@ h2{font-size:32px;line-height:39px}
   <!-- 게시 전 추가: 대표자 · 사업자등록번호 · 주소 · 신고/등록번호 -->
 </div></footer>
 <script src="config.js?v=3"></script>
-<script src="form.js?v=5"></script>
+<script src="form.js?v=6"></script>
 <script>
 const start=new Date('2026-12-05T16:00:00+09:00').getTime(),el=document.getElementById('count');
 function tick(){const l=start-Date.now();if(l<=0){el.textContent='수업 시작 시간이 지났습니다.';return}const d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5),m=Math.floor(l%36e5/6e4),s=Math.floor(l%6e4/1e3);el.textContent=d+'일 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}

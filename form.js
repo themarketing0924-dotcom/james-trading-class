@@ -60,7 +60,7 @@
         form.reset();
         [...form.children].forEach(el => { if (el !== msg) el.style.display = 'none'; });
         say('✅ 신청서를 보냈습니다.\n수업 전에 줌 링크를 문자로 보내드립니다.\n문자가 오지 않으면 텔레그램 t.me/armytrader_james 로 알려 주세요.');
-        cafeButton(form);
+        if (form.dataset.lead !== '특강') cafeButton(form);
       } catch (err) {
         say('보내지 못했습니다. 인터넷 연결을 확인하고 다시 누르거나, 아래 신청서를 이용해 주세요.\n' + G.view);
         btn.disabled = false; btn.textContent = label;
